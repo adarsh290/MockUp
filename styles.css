@@ -1,0 +1,480 @@
+/* ============================================================
+   FANDOMVERSE — Cinematic Homepage Styles
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+
+:root {
+    --gold: #c9a84c;
+    --red-glow: #ff3300;
+    --orange-glow: #ff6b00;
+    
+    --got-color: #c9a84c;
+    --hotd-color: #8b1a1a;
+    --akotsk-color: #2a4a7a;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0005;
+    color: #f0e6d3;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.cinzel {
+    font-family: 'Cinzel', serif;
+}
+
+/* ─── GLOBAL EFFECTS ────────────────────────────────────────── */
+#dragon-presence-pulse {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(255, 0, 0, 0.05);
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+#dragon-presence-pulse.pulse-active {
+    opacity: 1;
+}
+
+#fire-glow-overlay {
+    position: fixed;
+    inset: 0;
+    box-shadow: inset 0 0 150px rgba(255, 51, 0, 0);
+    z-index: 998;
+    pointer-events: none;
+    transition: box-shadow 0.3s ease;
+}
+body.fire-active #fire-glow-overlay {
+    box-shadow: inset 0 0 150px rgba(255, 51, 0, 0.25);
+}
+
+/* ─── NAVBAR ────────────────────────────────────────── */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    padding: 1.5rem 3rem;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(10, 0, 5, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.nav-dragon-logo {
+    height: 32px;
+    width: auto;
+    filter: drop-shadow(0 0 6px rgba(201, 168, 76, 0.4));
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-links li {
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-links a {
+    color: #f0e6d3;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--gold);
+    text-shadow: 0 0 8px rgba(201, 168, 76, 0.5);
+}
+
+.active-line {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+.nav-links a.active + .active-line, 
+.nav-links a:hover + .active-line {
+    width: 100%;
+}
+
+
+/* ─── HERO PARALLAX LAYERS ───────────────────────── */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    overflow: hidden;
+    /* Layer 1: Dark red to black gradient */
+    background: radial-gradient(ellipse at bottom right, #1a0800 0%, #0a0005 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Layer 2: Parallax Westeros Map */
+.layer-map {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0.06;
+    will-change: transform;
+}
+.westeros-map {
+    width: 60%;
+    max-width: 600px;
+}
+
+/* Layer 3: Drifting Storm Clouds */
+.layer-clouds {
+    overflow: hidden;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+}
+.cloud {
+    position: absolute;
+    background: radial-gradient(circle, #3a0808 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: driftLeft linear infinite;
+}
+.cloud-1 { width: 800px; height: 400px; top: 10%; left: 110%; animation-duration: 40s; }
+.cloud-2 { width: 600px; height: 300px; top: 50%; left: 110%; animation-duration: 55s; animation-delay: -15s; background: radial-gradient(circle, #2a0000 0%, transparent 70%); }
+.cloud-3 { width: 1000px; height: 500px; top: -10%; left: 110%; animation-duration: 70s; animation-delay: -30s; }
+
+@keyframes driftLeft {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-250vw); }
+}
+
+/* Layer 4: Fire Particles */
+.layer-particles {
+    z-index: 10;
+}
+.fire-particle {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    animation-name: riseUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Type A: Tiny Ember Sparks */
+.particle-type-a {
+    width: 2px; height: 2px;
+    background: #ffaa00;
+    box-shadow: 0 0 4px #ff5500;
+}
+/* Type B: Medium Fire Flakes */
+.particle-type-b {
+    width: 4px; height: 4px;
+    background: #ff6b00;
+    box-shadow: 0 0 8px #ff3300;
+}
+/* Type C: Large Cinders */
+.particle-type-c {
+    width: 7px; height: 7px;
+    background: #8b0000;
+    box-shadow: 0 0 12px #ff0000;
+    filter: blur(1px);
+}
+
+@keyframes riseUp {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: var(--start-opacity);
+    }
+    100% {
+        transform: translateY(-110vh) translateX(var(--drift));
+        opacity: 0;
+    }
+}
+
+/* Layer 5: Background tiny dragon */
+.layer-bg-dragon {
+    z-index: 5;
+    opacity: 0.8;
+}
+#bg-dragon-container {
+    position: absolute;
+    top: 5%;
+    right: -250px;
+    will-change: transform;
+}
+.bg-dragon {
+    width: 200px;
+    transform: scaleX(-1); /* Face left */
+}
+.bg-wing-left, .bg-wing-right {
+    transform-origin: 100px 50px;
+    animation: bgWingFlap 2s ease-in-out infinite alternate;
+}
+.bg-wing-right { animation-delay: -1s; } /* offset */
+@keyframes bgWingFlap {
+    0%   { transform: scaleY(1); }
+    100% { transform: scaleY(0.4); }
+}
+
+
+/* ─── TEXT LAYER (FandomVerse) ───────────────────── */
+.hero-content {
+    position: relative;
+    z-index: 15;
+    text-align: center;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    will-change: opacity, transform;
+}
+
+.hero-title {
+    font-size: clamp(4rem, 8vw, 7rem);
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    background: linear-gradient(to bottom, #f0e6d3, #a99a7e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    transition: text-shadow 0.2s ease;
+    margin-bottom: 0.5rem;
+}
+
+.hero-title.lit {
+    text-shadow: 0 0 40px var(--orange-glow), 0 0 80px var(--red-glow);
+    /* when lit by fire, text turns slightly orange */
+    background: linear-gradient(to bottom, #ffffff, #ffaa00);
+    -webkit-background-clip: text;
+}
+
+.hero-tagline {
+    font-size: 1.1rem;
+    letter-spacing: 0.4em;
+    color: rgba(240, 230, 211, 0.6);
+    text-transform: uppercase;
+}
+
+
+/* ─── LAYER 6: MAIN CINEMATIC DRAGON ──────────────── */
+.layer-main-dragon {
+    z-index: 25;
+}
+#main-dragon-container {
+    position: absolute;
+    top: 20%;
+    right: -800px; /* Start far off screen */
+    width: 800px;  /* roughly 600px wingspan */
+    will-change: transform;
+}
+
+/* Base wing animations */
+#left-wing {
+    animation: mainWingFlapLeft 1.2s ease-in-out infinite alternate;
+}
+#right-wing {
+    animation: mainWingFlapRight 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes mainWingFlapLeft {
+    0%   { transform: rotate(-8deg); }
+    100% { transform: rotate(5deg); }
+}
+@keyframes mainWingFlapRight {
+    0%   { transform: rotate(8deg); }
+    100% { transform: rotate(-5deg); }
+}
+
+/* Fire breath fade transition */
+#fire {
+    transition: opacity 0.3s ease;
+}
+
+
+/* ─── SHOW CARDS SECTION ──────────────────────── */
+.cards-section {
+    position: relative;
+    z-index: 30;
+    padding: 6rem 3rem 10rem;
+    background: #0a0005;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 4rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.cards-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.show-card {
+    position: relative;
+    width: 380px;
+    height: 220px;
+    border-radius: 4px;
+    overflow: hidden;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    background-color: #111;
+    border: 1px solid rgba(255,255,255,0.05);
+    
+    /* Animation state hidden by default */
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.show-card.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.show-card:hover {
+    transform: translateY(-8px);
+}
+
+/* Card Backgrounds & Gradients */
+.card-bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+}
+
+.show-card:hover .card-bg-image {
+    opacity: 0.2;
+}
+
+/* Specific Card Styling */
+.card-got {
+    background: linear-gradient(135deg, rgba(20,20,20,1) 0%, rgba(201,168,76,0.1) 100%);
+}
+.card-got:hover {
+    border-color: var(--got-color);
+    box-shadow: 0 0 30px rgba(201,168,76,0.2);
+}
+.card-got .card-explore { color: var(--got-color); border-color: var(--got-color); }
+.card-got .card-explore:hover { background: var(--got-color); color: #000; }
+
+.card-hotd {
+    background: linear-gradient(135deg, rgba(20,20,20,1) 0%, rgba(139,26,26,0.1) 100%);
+}
+.card-hotd:hover {
+    border-color: var(--hotd-color);
+    box-shadow: 0 0 30px rgba(139,26,26,0.3);
+}
+.card-hotd .card-explore { color: #ff4444; border-color: var(--hotd-color); }
+.card-hotd .card-explore:hover { background: var(--hotd-color); color: #fff; border-color: var(--hotd-color); }
+
+.card-akotsk {
+    background: linear-gradient(135deg, rgba(20,20,20,1) 0%, rgba(42,74,122,0.1) 100%);
+}
+.card-akotsk:hover {
+    border-color: var(--akotsk-color);
+    box-shadow: 0 0 30px rgba(42,74,122,0.3);
+}
+.card-akotsk .card-explore { color: #5c8acc; border-color: var(--akotsk-color); }
+.card-akotsk .card-explore:hover { background: var(--akotsk-color); color: #fff; border-color: var(--akotsk-color); }
+
+/* Card Inner Content */
+.card-show-title, .card-tagline, .card-bottom {
+    position: relative;
+    z-index: 5;
+}
+
+.card-show-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.1;
+}
+
+.card-tagline {
+    font-style: italic;
+    color: #aaa;
+    font-size: 0.9rem;
+    margin: auto 0;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.card-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.badge {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    backdrop-filter: blur(4px);
+    width: fit-content;
+}
+
+.card-explore {
+    background: transparent;
+    border: 1px solid;
+    padding: 0.5rem 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
