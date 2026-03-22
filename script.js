@@ -200,6 +200,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Timeline Scroll Observer
+    const timelineCards = document.querySelectorAll('.timeline-card-wrapper');
+    const timelineObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('scrolled-in');
+            }
+        });
+    }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' });
+    
+    timelineCards.forEach(card => timelineObserver.observe(card));
+
     // Initial render
     state.scrollY = window.scrollY;
     onResize(); // Set initial dimensions and render

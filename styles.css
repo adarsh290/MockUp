@@ -260,6 +260,7 @@ body.fire-active #fire-glow-overlay {
     font-weight: 700;
     background: linear-gradient(to bottom, #f0e6d3, #a99a7e);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     text-transform: uppercase;
     transition: text-shadow 0.2s ease;
@@ -271,6 +272,7 @@ body.fire-active #fire-glow-overlay {
     /* when lit by fire, text turns slightly orange */
     background: linear-gradient(to bottom, #ffffff, #ffaa00);
     -webkit-background-clip: text;
+    background-clip: text;
 }
 
 .hero-tagline {
@@ -291,6 +293,17 @@ body.fire-active #fire-glow-overlay {
     right: -800px; /* Start far off screen */
     width: 800px;  /* roughly 600px wingspan */
     will-change: transform;
+}
+
+/* Fallback Unicode Dragon */
+.emoji-dragon {
+    font-size: 300px;
+    line-height: 1;
+    text-align: center;
+    /* Red/Gold colorization via filters */
+    filter: drop-shadow(0 0 15px #c9a84c) 
+            sepia(1) saturate(5) hue-rotate(320deg) brightness(0.5);
+    transform: scaleX(-1); /* flip to face left */
 }
 
 /* Base wing animations */
@@ -477,4 +490,167 @@ body.fire-active #fire-glow-overlay {
     font-size: 0.8rem;
     cursor: pointer;
     transition: all 0.3s ease;
+}
+
+/* ─── TIMELINE SECTION ──────────────────────── */
+.timeline-section {
+    position: relative;
+    z-index: 30;
+    padding: 6rem 3rem 10rem;
+    background: #0a0005; /* The Tonal Void */
+    overflow: hidden;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* The Spine */
+.timeline-spine {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, 
+        rgba(88, 65, 63, 0) 0%, 
+        rgba(88, 65, 63, 0.8) 10%, 
+        rgba(88, 65, 63, 0.8) 90%, 
+        rgba(88, 65, 63, 0) 100%);
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Card Wrapper */
+.timeline-card-wrapper {
+    position: relative;
+    width: 50%;
+    padding: 2rem 4rem;
+    opacity: 0; /* For scroll animation */
+    transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.timeline-card-wrapper.left {
+    left: 0;
+    text-align: right;
+    transform: translateX(-100px);
+}
+.timeline-card-wrapper.left .timeline-node {
+    right: -8px;
+}
+
+.timeline-card-wrapper.right {
+    left: 50%;
+    text-align: left;
+    transform: translateX(100px);
+}
+.timeline-card-wrapper.right .timeline-node {
+    left: -8px;
+}
+
+.timeline-card-wrapper.scrolled-in {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Glowing Nodes */
+.timeline-node {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e6c364; /* primary */
+    box-shadow: 0 0 24px 4px rgba(255, 179, 172, 0.4); /* secondary glow */
+    z-index: 2;
+    transition: all 0.4s ease;
+}
+
+.timeline-node.node-cold {
+    background: #a9c7ff;
+    box-shadow: 0 0 24px 4px rgba(169, 199, 255, 0.4);
+}
+
+.timeline-card-wrapper.scrolled-in .timeline-node {
+    box-shadow: 0 0 40px 8px rgba(230, 195, 100, 0.6);
+}
+
+/* The Card Itself (Obsidian Archivist style) */
+.timeline-card {
+    background: rgba(71, 45, 59, 0.8); /* surface_container_highest */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(88, 65, 63, 0.15); /* Ghost Border */
+    border-radius: 8px; /* sm/md */
+    padding: 2.5rem;
+    position: relative;
+    z-index: 3;
+    transition: all 0.4s ease;
+}
+
+.timeline-card:hover {
+    box-shadow: 0 0 40px rgba(230, 195, 100, 0.12); /* Ambient glow */
+    transform: translateY(-4px);
+}
+
+/* Header & Typography */
+.tc-header {
+    margin-bottom: 1.5rem;
+}
+
+.tc-era {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.tc-era-red { background: #8e1c1c; color: #ff9e96; }
+.tc-era-gold { background: #594400; color: #ffe08f; }
+.tc-era-blue { background: #274777; color: #98b6ed; }
+
+.tc-title {
+    font-size: 1.8rem;
+    color: #e6c364; /* primary */
+    letter-spacing: 0.05em;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.tc-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e0bfbc; /* on_surface_variant */
+}
+
+/* Responsive adjustment */
+@media (max-width: 900px) {
+    .timeline-spine {
+        left: 30px;
+    }
+    .timeline-card-wrapper {
+        width: 100%;
+        padding: 2rem 2rem 2rem 60px;
+        text-align: left;
+    }
+    .timeline-card-wrapper.left, .timeline-card-wrapper.right {
+        left: 0;
+        transform: translateX(50px);
+    }
+    .timeline-card-wrapper.left .timeline-node, .timeline-card-wrapper.right .timeline-node {
+        left: 22px;
+        right: auto;
+    }
+    .timeline-card-wrapper.scrolled-in {
+        transform: translateX(0);
+    }
 }
