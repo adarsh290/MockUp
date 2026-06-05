@@ -1,2 +1,0 @@
-$url = "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2ViYWEwY2ExMGI3ZTRiYzhiNjM2ZjVlOWEzYWJkZWRkEgsSBxCXlsnB0xEYAZIBIwoKcHJvamVjdF9pZBIVQhMzMDAxNDIzNjU3MTkxNzA0NTQz&filename=&opi=96797242"
-Invoke-WebRequest -Uri $url -OutFile "timeline.html"

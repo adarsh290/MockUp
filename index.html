@@ -121,8 +121,19 @@
                         </filter>
                     </defs>
 
-                    <!-- UNICODE DRAGON FALLBACK -->
-                    <div class="emoji-dragon">🐉</div>
+                    <!-- CINEMATIC DRAGON SVG CONTENT -->
+                    <g id="dragon-visuals" transform="translate(400, 250) scale(2)">
+                        <!-- Wings -->
+                        <path id="left-wing" d="M 0 0 C -30 -20, -80 -60, -120 -40 C -100 -20, -60 -10, -40 0 C -80 20, -120 60, -100 80 C -60 60, -20 20, 0 0 Z" fill="#1a0a0a" />
+                        <path id="right-wing" d="M 0 0 C 30 -20, 80 -60, 120 -40 C 100 -20, 60 -10, 40 0 C 80 20, 120 60, 100 80 C 60 60, 20 20, 0 0 Z" fill="#1a0a0a" />
+                        
+                        <!-- Body & Tail -->
+                        <path id="dragon-core" d="M -15 0 C -15 -10, 15 -10, 15 0 C 15 20, 5 40, 0 60 C -5 40, -15 20, -15 0 Z" fill="#000" />
+                        <path id="dragon-tail" d="M 0 60 C 10 80, 20 100, 10 120 C 0 110, -10 100, 0 80 Z" fill="#000" />
+                        
+                        <!-- Head -->
+                        <path id="dragon-head" d="M -10 -5 L 0 -25 L 10 -5 Z" fill="#000" />
+                    </g>
                 </svg>
             </div>
         </div>
